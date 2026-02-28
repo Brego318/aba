@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<title>JS დავალებები 8.16 - 8.32</title>
+</head>
+<body>
+
+<h2>8.16</h2>
+<p id="p1">ძველი ტექსტი</p>
+<button onclick="task816()">შეცვლა</button>
+
+<h2>8.17</h2>
+<p id="a">5</p>
+<p id="b">7</p>
+<button onclick="task817()">ჯამი (კონსოლში)</button>
+
+<h2>8.18</h2>
+<p id="n1">3</p>
+<p id="n2">4</p>
+<p id="n3">5</p>
+<div id="result"></div>
+<button onclick="task818()">ჯამი div-ში</button>
+
+<h2>8.19</h2>
+<p id="num">10</p>
+<button onclick="task819()">+10</button>
+
+<h2>8.20 / 8.21</h2>
+<p id="text">Hello</p>
+<button onclick="task820()">დაამატე !</button>
+
+<h2>8.22</h2>
+<p id="elem"><b>text</b></p>
+<button onclick="task822()">innerHTML vs textContent</button>
+
+<h2>8.23</h2>
+<p id="pBold">ტექსტი</p>
+<button onclick="task823()">გამუქება</button>
+
+<h2>8.24</h2>
+<input id="elemInput" type="text">
+<button onclick="task824()">ნახვა და შეცვლა</button>
+
+<h2>8.25 / 8.26</h2>
+<input id="myEmail" type="email">
+<button onclick="task825()">type ნახვა</button>
+<button onclick="task826()">type შეცვლა submit-ზე</button>
+
+<h2>8.27</h2>
+<a id="link" href="https://google.com">Google</a>
+<p id="linkResult"></p>
+<button onclick="task827()">href პარაგრაფში</button>
+
+<h2>8.28</h2>
+<button onclick="task828()">href ტექსტის ბოლოს</button>
+
+<h2>8.29</h2>
+<img id="img" src="https://www.intofilm.org/intofilm-production/scaledcropped/1096x548https%3A/s3-eu-west-1.amazonaws.com/images.cdn.filmclub.org/film__17823-planes--hi_res-f8d3a378.jpg/film__17823-planes--hi_res-f8d3a378.jpg" width="150">
+<p id="imgSrc"></p>
+<button onclick="task829()">src ნახვა</button>
+
+<h2>8.30</h2>
+<button onclick="task830()">width = 300</button>
+
+<h2>8.31</h2>
+<button onclick="task831()">width x2</button>
+
+<h2>8.32</h2>
+<img id="img2" src="https://static.wikia.nocookie.net/pixar/images/4/40/128434c03d_pla_dusty_rolloutimage_v4-0_simp.jpg/revision/latest?cb=20130327234022" width="150">
+<br><br>
+<button onclick="task832_1()">სურათი 1</button>
+<button onclick="task832_2()">სურათი 2</button>
+
+<script>
+
+function task816() {
+  document.getElementById("p1").textContent = "ახალი ტექსტი";
+}
+
+function task817() {
+  let num1 = Number(document.getElementById("a").textContent);
+  let num2 = Number(document.getElementById("b").textContent);
+  console.log(num1 + num2);
+}
+
+function task818() {
+  let sum =
+    Number(document.getElementById("n1").textContent) +
+    Number(document.getElementById("n2").textContent) +
+    Number(document.getElementById("n3").textContent);
+  document.getElementById("result").textContent = sum;
+}
+
+function task819() {
+  let el = document.getElementById("num");
+  el.textContent = Number(el.textContent) + 10;
+}
+
+function task820() {
+  let el = document.getElementById("text");
+  el.textContent += "!";
+}
+
+function task822() {
+  let myElem = document.querySelector("#elem");
+
+  myElem.innerHTML = "<i>new text</i>";
+  console.log("innerHTML შედეგი:", myElem.innerHTML);
+
+  myElem.textContent = "<i>new text</i>";
+  console.log("textContent შედეგი:", myElem.textContent);
+}
+
+function task823() {
+  document.getElementById("pBold").innerHTML = "<b>ახალი ტექსტი</b>";
+}
+
+function task824() {
+  let myElem = document.getElementById("elemInput");
+  console.log("id:", myElem.id);
+  console.log("type:", myElem.type);
+  myElem.type = "submit";
+}
+
+function task825() {
+  console.log(document.getElementById("myEmail").type);
+}
+
+function task826() {
+  document.getElementById("myEmail").type = "submit";
+}
+
+function task827() {
+  let link = document.getElementById("link");
+  document.getElementById("linkResult").textContent = link.href;
+}
+
+function task828() {
+  let link = document.getElementById("link");
+  link.textContent += " (" + link.href + ")";
+}
+
+function task829() {
+  let img = document.getElementById("img");
+  document.getElementById("imgSrc").textContent = img.src;
+}
+
+function task830() {
+  document.getElementById("img").width = 300;
+}
+
+function task831() {
+  let img = document.getElementById("img");
+  img.width = img.width * 2;
+}
+
+let image1 = "https://via.placeholder.com/150/ff0000";
+let image2 = "https://via.placeholder.com/150/0000ff";
+
+function task832_1() {
+  document.getElementById("img2").src = image1;
+}
+
+function task832_2() {
+  document.getElementById("img2").src = image2;
+}
+
+</script>
+
+</body>
+</html>
